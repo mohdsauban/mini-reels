@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode toggle (`<html class="dark">`) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Gilroy @font-face stubs
+ * --------------------------------------------------------------------------
+ * Drop your licensed Gilroy .woff2 files into `public/fonts/` and uncomment
+ * these declarations to enable Gilroy as the primary typeface.
+ *
+ * @font-face {
+ *   font-family: "Gilroy";
+ *   src: url("/fonts/Gilroy-Regular.woff2") format("woff2");
+ *   font-weight: 400;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ *
+ * @font-face {
+ *   font-family: "Gilroy";
+ *   src: url("/fonts/Gilroy-Medium.woff2") format("woff2");
+ *   font-weight: 500;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ *
+ * @font-face {
+ *   font-family: "Gilroy";
+ *   src: url("/fonts/Gilroy-SemiBold.woff2") format("woff2");
+ *   font-style: normal;
+ *   font-weight: 600;
+ *   font-display: swap;
+ * }
+ *
+ * @font-face {
+ *   font-family: "Gilroy";
+ *   src: url("/fonts/Gilroy-Bold.woff2") format("woff2");
+ *   font-weight: 700;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ */
+
+@theme {
+  --font-sans: "Gilroy", "Poppins", "Montserrat", "Helvetica", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    color: #0f172a;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.96) 0%, transparent 45%),
+      radial-gradient(circle at 82% 85%, rgba(210, 222, 240, 0.78) 0%, transparent 48%),
+      linear-gradient(145deg, #f8fafc 0%, #eef2f7 48%, #e2e8f2 100%);
+    transition: background 320ms ease, color 320ms ease;
+  }
+
+  /* True obsidian / AMOLED black dark theme */
+  .dark body {
+    color: #fafafa;
+    background:
+      radial-gradient(circle at 20% 8%, rgba(255, 255, 255, 0.03) 0%, transparent 38%),
+      linear-gradient(160deg, #000000 0%, #050507 52%, #09090b 100%);
+  }
+}
+
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  32% {
+    transform: scale(1.36);
+  }
+  58% {
+    transform: scale(0.92);
+  }
+  80% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes heart-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35) rotate(-8deg);
+  }
+  20% {
+    opacity: 0.96;
+    transform: translate(-50%, -50%) scale(1.18) rotate(4deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(-50%, -56%) scale(0.96) rotate(-2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -88%) scale(1.45) rotate(0deg);
+  }
+}
+
+@layer utilities {
+  .animate-heart-pop {
+    animation: heart-pop 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-heart-burst {
+    animation: heart-burst 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Outer phone frame bezel */
+  .liquid-glass {
+    @apply rounded-[2.6rem] transition-all duration-300;
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.62) 0%,
+      rgba(245, 248, 255, 0.34) 55%,
+      rgba(255, 255, 255, 0.48) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow:
+      0 26px 64px -18px rgba(15, 23, 42, 0.2),
+      0 8px 24px -8px rgba(15, 23, 42, 0.1),
+      inset 0 1px 1px rgba(255, 255, 255, 0.85),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .dark .liquid-glass {
+    background:
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(255, 255, 255, 0.01) 55%,
+        rgba(255, 255, 255, 0.04) 100%
+      ),
+      rgba(10, 10, 12, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      0 30px 72px -18px rgba(0, 0, 0, 0.92),
+      0 8px 24px -8px rgba(0, 0, 0, 0.7),
+      inset 0 1px 1px rgba(255, 255, 255, 0.22),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  @media (max-width: 767px) {
+    .liquid-glass,
+    .dark .liquid-glass {
+      border-radius: 0;
+      border: 0;
+      box-shadow: none;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+
+  /* Clear curved Liquid Glass controls overlaid on video */
+  .liquid-glass-control {
+    @apply rounded-full transition-all duration-200;
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.03) 55%,
+      rgba(255, 255, 255, 0.1) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow:
+      0 8px 22px -6px rgba(0, 0, 0, 0.34),
+      inset 0 1px 1px rgba(255, 255, 255, 0.45),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .liquid-glass-control:hover {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(255, 255, 255, 0.08) 55%,
+      rgba(255, 255, 255, 0.18) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.85);
+    box-shadow:
+      0 10px 26px -6px rgba(0, 0, 0, 0.4),
+      inset 0 1px 1px rgba(255, 255, 255, 0.6),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .liquid-glass-control:active {
+    box-shadow:
+      0 4px 12px -4px rgba(0, 0, 0, 0.38),
+      inset 0 1px 2px rgba(255, 255, 255, 0.3);
+  }
+
+  .dark .liquid-glass-control {
+    background:
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.03) 55%,
+        rgba(255, 255, 255, 0.1) 100%
+      ),
+      rgba(10, 10, 12, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    box-shadow:
+      0 10px 24px -6px rgba(0, 0, 0, 0.62),
+      inset 0 1px 1px rgba(255, 255, 255, 0.45),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .dark .liquid-glass-control:hover {
+    background:
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.3) 0%,
+        rgba(255, 255, 255, 0.06) 55%,
+        rgba(255, 255, 255, 0.16) 100%
+      ),
+      rgba(10, 10, 12, 0.38);
+    border-color: rgba(255, 255, 255, 0.46);
+  }
+
+  /* Clear Liquid Glass tab pill */
+  .liquid-glass-pill {
+    @apply rounded-full transition-all duration-200;
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.03) 55%,
+      rgba(255, 255, 255, 0.1) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow:
+      0 8px 22px -6px rgba(0, 0, 0, 0.32),
+      inset 0 1px 1px rgba(255, 255, 255, 0.45),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .dark .liquid-glass-pill {
+    background:
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.03) 55%,
+        rgba(255, 255, 255, 0.1) 100%
+      ),
+      rgba(10, 10, 12, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    box-shadow:
+      0 10px 24px -6px rgba(0, 0, 0, 0.64),
+      inset 0 1px 1px rgba(255, 255, 255, 0.45),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Clear Liquid Glass comment drawer */
+  .liquid-glass-drawer {
+    @apply rounded-t-[2rem];
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.52) 0%,
+      rgba(245, 248, 255, 0.34) 55%,
+      rgba(255, 255, 255, 0.44) 100%
+    );
+    border-top: 1px solid rgba(255, 255, 255, 0.7);
+    border-left: 1px solid rgba(255, 255, 255, 0.7);
+    border-right: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow:
+      0 -16px 40px -12px rgba(15, 23, 42, 0.24),
+      inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  }
+
+  .dark .liquid-glass-drawer {
+    background:
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(255, 255, 255, 0.03) 55%,
+        rgba(255, 255, 255, 0.09) 100%
+      ),
+      rgba(10, 10, 12, 0.54);
+    border-top: 1px solid rgba(255, 255, 255, 0.32);
+    border-left: 1px solid rgba(255, 255, 255, 0.32);
+    border-right: 1px solid rgba(255, 255, 255, 0.32);
+    box-shadow:
+      0 -18px 46px -12px rgba(0, 0, 0, 0.8),
+      inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  }
+}
