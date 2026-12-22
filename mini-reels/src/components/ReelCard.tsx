@@ -39,20 +39,21 @@ export function ReelCard({
 
   const initial = reel.creatorHandle.replace('@', '').charAt(0).toUpperCase();
 
-  // Play only the active reel and keep muted state synchronized
+  // Play only the active reel and keep DOM muted/volume state synchronized
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    video.muted = isMuted;
+    video.muted = isActive ? isMuted : true;
+    video.volume = 1;
 
     if (isActive) {
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.catch((error: unknown) => {
-          console.warn(`Video playback blocked or failed for ${reel.id}:`, error);
-        });
-      }
+      console.debug(`[Reel ${reel.id}] DOM mute state:`, {
+        muted: video.muted,
+        volume: video.volume,
+      });
+
+      video.play().catch(() => {});
     } else {
       video.pause();
     }
@@ -127,7 +128,7 @@ export function ReelCard({
         className="absolute inset-0 h-full w-full object-cover"
         playsInline
         loop
-        muted={isMuted}
+        muted={isActive ? isMuted : true}
         autoPlay={isActive}
         preload="auto"
         onError={handleVideoError}
